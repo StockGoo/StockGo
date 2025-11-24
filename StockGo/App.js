@@ -1,28 +1,18 @@
+import 'react-native-gesture-handler'
 import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-
-
-import LoginPage from "./screens/LoginPage";
-import SignUpPage from "./screens/SignUpPage";
+import LoginScreen from "./screens/LoginScreen";
+import DashboardScreen from "./screens/DashboardScreen";
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator screenOptions={{headerShown: false}} initialRouteName="Login">
-      
-        <Stack.Screen
-          name="Login"
-          component={LoginPage}
-          options={{ title: "Login" }}
-        />
-        <Stack.Screen
-          name="SignUp"
-          component={SignUpPage}
-          options={{ title: "Sign Up" }}
-        />
+      <Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="Dashboard" component={DashboardScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
